@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Metal+Mania&family=Orbitron:wght@800&family=Pirata+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Metal+Mania&family=Orbitron:wght@800&family=Pirata+One&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--signal:#ffc83d}
 *{box-sizing:border-box;margin:0}
@@ -26,8 +26,8 @@ body{
 /* La plancia: l'immagine dentro un riquadro che sta sempre tutto nella finestra */
 .stage{
   position:relative;
-  width:min(100vw, calc(100dvh * 941 / 1671));
-  aspect-ratio:941 / 1671;
+  width:min(100vw, calc(100dvh * 756 / 1344));
+  aspect-ratio:756 / 1344;
   container-type:inline-size;
   flex:0 0 auto;
 }
@@ -37,24 +37,25 @@ body{
 .hot{
   all:unset;box-sizing:border-box;cursor:pointer;
   position:absolute;
-  border-radius:2.2cqw;
+  border-radius:1.4cqw;
   -webkit-tap-highlight-color:transparent;
   transition:box-shadow .12s, background .12s;
 }
 .hot:hover,.hot:focus-visible{
   background:color-mix(in srgb,var(--glow) 16%,transparent);
-  box-shadow:0 0 3cqw .4cqw var(--glow);
+  box-shadow:0 0 2cqw .3cqw var(--glow);
 }
 .hot[aria-pressed="true"]{
   background:color-mix(in srgb,var(--glow) 28%,transparent);
-  box-shadow:0 0 4cqw .8cqw var(--glow), inset 0 0 3cqw var(--glow);
+  box-shadow:0 0 2.6cqw .5cqw var(--glow), inset 0 0 1.6cqw var(--glow);
 }
 
 /* Schermo: spento all'apertura */
 .screen{
   position:absolute;
-  left:4.9%;top:29.6%;width:90.8%;height:37.4%;
-  border-radius:5.5cqw;
+  left:13.23%;top:20.24%;width:62.7%;height:34.8%;
+  border-radius:7.5cqw;
+  container-type:inline-size;
   background:transparent;
   overflow:hidden;
   display:flex;align-items:center;justify-content:center;
@@ -62,7 +63,7 @@ body{
 }
 .screen.on{background:rgba(2,10,16,.92)}
 .screen.alarm{background:rgba(26,2,2,.93);animation:alarm 1s ease-in-out infinite}
-.screen.alarm .kind{color:#ff9a8a;font-size:4.4cqw;font-weight:800}
+.screen.alarm .kind{color:#ff9a8a;font-size:7.6cqw}
 .screen.blackout{background:#000;animation:none}
 .screen.blackout .content,.screen.blackout .static,.screen.blackout .prompt,.screen.blackout .scan{visibility:hidden}
 @keyframes alarm{
@@ -77,34 +78,52 @@ body{
 .content{
   position:relative;z-index:1;
   width:100%;height:100%;
-  padding:3cqw 5cqw;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;
-  text-align:center;
+  padding:11cqw 6cqw 4cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:2.2cqw;
+  text-align:center;overflow:hidden;
 }
 .screen.idle .content{visibility:hidden}
-.kind{color:#9fdcf0;font-size:3.4cqw}
+.bar{
+  position:absolute;top:0;left:0;right:0;z-index:2;
+  display:flex;justify-content:space-between;
+  background:#1c3fff;color:#fff;
+  font-family:'VT323',monospace;font-size:6.8cqw;line-height:1;
+  padding:1.2cqw 5cqw 1cqw;
+  letter-spacing:.06em;white-space:nowrap;
+}
+.bar[hidden],.desc[hidden]{display:none}
+.bar .air{color:#7dffa8}
+.bar .air.soon{color:#ffe14d}
+.kind{font-family:'VT323',monospace;color:#5ff3ff;font-size:6.6cqw;line-height:1}
+.desc{
+  font-family:'VT323',monospace;
+  font-size:6.2cqw;line-height:1.08;
+  color:#f2f2f2;max-width:86cqw;
+  text-wrap:balance;
+}
 .title{
   font-family:var(--font);
   font-size:var(--ts);
   line-height:1.02;
   white-space:pre-line;
   color:var(--tc);
-  text-shadow:-.5cqw 0 rgba(255,0,60,.55), .5cqw 0 rgba(0,200,255,.55), 0 0 2.4cqw var(--tc);
+  text-shadow:-.7cqw 0 rgba(255,0,60,.55), .7cqw 0 rgba(0,200,255,.55), 0 0 3cqw var(--tc);
   overflow-wrap:anywhere;
 }
 .go{
   display:inline-block;
   background:var(--signal);color:#1b1405;
-  font-weight:800;font-size:4.6cqw;text-decoration:none;
-  padding:1.6cqw 7cqw;border-radius:1.6cqw;
-  box-shadow:0 .8cqw 0 #a37a0a;
-  margin-top:1cqw;
+  font-family:'VT323',monospace;font-size:7.6cqw;line-height:1;text-decoration:none;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:1.4cqw 7cqw;border-radius:1.8cqw;
+  box-shadow:0 1cqw 0 #a37a0a;
+  margin-top:1.4cqw;
 }
-.go:active{transform:translateY(.5cqw);box-shadow:0 .3cqw 0 #a37a0a}
+.go:active{transform:translateY(.7cqw);box-shadow:0 .3cqw 0 #a37a0a}
 .go[aria-disabled="true"]{background:rgba(255,255,255,.12);color:#8ba3b0;box-shadow:none;pointer-events:none}
-.url{color:#9fdcf0;font-size:2.9cqw;word-break:break-all}
+.url{color:#9fdcf0;font-size:3.6cqw;word-break:break-all}
 .url[hidden]{display:none}
-.credit{color:#7fb6cc;font-size:2.8cqw}
+.credit{font-family:'VT323',monospace;color:#7fb6cc;font-size:5.4cqw;line-height:1}
 .credit[hidden]{display:none}
 
 .static{
@@ -114,10 +133,11 @@ body{
 }
 .screen.idle .static{opacity:.4}
 .screen.burst .static{opacity:.92}
+.screen.nosignal .static{opacity:.34}
 .prompt{
   display:none;position:absolute;z-index:3;
   background:rgba(0,0,0,.72);color:#bfe9ff;
-  font-size:3.8cqw;padding:2cqw 4cqw;border-radius:1.2cqw;
+  font-size:5.2cqw;padding:2.4cqw 5cqw;border-radius:1.6cqw;
   text-align:center;white-space:nowrap;letter-spacing:.08em;
 }
 
@@ -156,16 +176,6 @@ body{
 @keyframes roll{from{transform:translateY(-30cqw)}to{transform:translateY(80cqw)}}
 
 
-.snd{
-  all:unset;box-sizing:border-box;cursor:pointer;
-  position:absolute;right:3.4%;top:1.2%;
-  width:7.4cqw;height:7.4cqw;padding:1.5cqw;border-radius:50%;
-  background:rgba(0,0,0,.5);color:#cfe7f2;
-  -webkit-tap-highlight-color:transparent;
-}
-.snd .off{display:none}
-.snd[aria-pressed="true"] .on{display:none}
-.snd[aria-pressed="true"] .off{display:block}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -173,12 +183,14 @@ body{
 </head>
 <body>
 <main class="stage" id="stage">
-  <img class="art" src="plancia.jpg" alt="Plancia di comando di un'astronave con sei pulsanti e uno schermo">
+  <img class="art" src="plancia.jpg" alt="Una vecchia TV con lo schermo spento e un telecomando con i tasti numerati">
 
   <section class="screen idle" id="screen" aria-live="polite" aria-label="Schermo">
     <div class="content">
+      <div class="bar" id="bar"><span id="chan"></span><span class="air" id="air"></span></div>
       <p class="kind" id="kind"></p>
       <h1 class="title" id="title"></h1>
+      <p class="desc" id="desc"></p>
       <p class="credit" id="credit" hidden></p>
       <a class="go" id="go" target="_blank" rel="noopener"></a>
       <a class="url" id="url" target="_blank" rel="noopener" hidden></a>
@@ -188,10 +200,6 @@ body{
     <div class="scan"></div>
   </section>
 
-  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Disattiva l'audio">
-    <svg class="on" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-    <svg class="off" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
-  </button>
 
 </main>
 
@@ -200,66 +208,79 @@ body{
    COME AGGIUNGERE O CAMBIARE UN GIOCO
    - "url": quando il gioco è online, scrivi qui l'indirizzo e il tasto si attiva.
    - "rect": posizione del pulsante nell'immagine [x1, y1, x2, y2] in pixel
-     (l'immagine è 941 x 1672).
+     (l'immagine è 756 x 1344).
    - "glow": colore dell'alone del pulsante.
 ---------------------------------------------------------------- */
-const W = 941, H = 1671;
+const W = 756, H = 1344;
 const GAMES = [
-  {
-    title: "Invasione", kind: "Videogioco",
-    status: "Online", url: "https://invasione.netlify.app/",
-    rect: [22, 215, 242, 405], glow: "#2aa8ff",
-    font: "'Press Start 2P',monospace", ts: "7.4cqw", tc: "#5ee07a"
+  { /* Canale 1 */
+    ch: 1, title: "Invasione", kind: "Videogioco",
+    desc: "Un videogioco senza scopo di lucro, fatto in casa da Daniele. Il resto è tutto da scoprire.",
+    url: "https://invasione.netlify.app/",
+    rect: [277, 975, 337, 1022], glow: "#2aa8ff",
+    font: "'Press Start 2P',monospace", ts: "8cqw", tc: "#5ee07a"
   },
   {
-    title: "DANIHELL", kind: "Gioco di dadi",
-    status: "Online", url: "https://daraze411.github.io/danihell/",
-    rect: [258, 215, 462, 405], glow: "#ff3b2a",
-    font: "'Pirata One',serif", ts: "17cqw", tc: "#ff4b3a"
+    ch: 2, title: "DANIHELL", kind: "Gioco di dadi",
+    desc: "Daniele contro Lucifero, a colpi di dadi. Nato per i 40 anni di Daniele. Sempre in tema scuro.",
+    url: "https://daraze411.github.io/danihell/",
+    rect: [348, 975, 408, 1022], glow: "#ff3b2a",
+    font: "'Pirata One',serif", ts: "16cqw", tc: "#ff4b3a"
   },
   {
-    title: "Kill Quentin", kind: "La briscola di Tarantino. Più o meno.",
-    status: "Online", url: "https://daraze411.github.io/killquentin/",
-    rect: [482, 215, 688, 405], glow: "#3bff3b",
+    ch: 3, title: "Kill Quentin", kind: "Gioco di carte per 2",
+    desc: "Mazzo rosso contro mazzo giallo, con i personaggi di Tarantino. La briscola di Tarantino. Più o meno.",
+    url: "https://daraze411.github.io/killquentin/",
+    rect: [418, 975, 478, 1022], glow: "#3bff3b",
     font: "'Anton',sans-serif", ts: "15cqw", tc: "#ffd21f"
   },
   {
-    title: "Santi\nvs\nCorrotti", kind: "Gioco di carte",
-    status: "Prossimamente", url: "",
-    rect: [704, 215, 918, 405], glow: "#ffb21e",
-    font: "'Bowlby One',sans-serif", ts: "9.5cqw", tc: "#ffc24a"
+    ch: 4, title: "Santi\nvs\nCorrotti", kind: "Gioco di carte",
+    desc: "Santi contro corrotti. Il resto, per ora, è top secret.",
+    url: "",
+    rect: [277, 1034, 337, 1081], glow: "#ffb21e",
+    font: "'Bowlby One',sans-serif", ts: "10cqw", tc: "#ffc24a"
   },
   {
-    title: "Metallari\nvs\nResto del mondo", kind: "Gioco di carte",
+    ch: 5, title: "Metallari\nvs\nResto del mondo", kind: "Gioco di carte, contro la CPU",
+    desc: "I metallari sfidano il Pop, con il Jazz in arrivo.",
     credit: "Ispirato a Gwent.",
-    status: "Online", url: "https://daraze411.github.io/metalgwent/",
-    rect: [92, 1210, 408, 1420], glow: "#2aa8ff",
-    font: "'Metal Mania',cursive", ts: "8.4cqw", tc: "#dfe4e8"
+    url: "https://daraze411.github.io/metalgwent/",
+    rect: [348, 1034, 408, 1081], glow: "#2aa8ff",
+    font: "'Metal Mania',cursive", ts: "9cqw", tc: "#dfe4e8"
   },
   {
-    title: "Neo-Doge", kind: "Gioco da tavolo in versione web",
+    ch: 6, title: "Neo-Doge", kind: "Gioco da tavolo in versione web",
+    desc: "Genova futuristica: il Neo-Doge è morto e tre fazioni si contendono i quartieri. Contro il computer.",
     credit: "Omaggio a The King is Dead di Peer Sylvester.",
-    status: "Online", url: "https://daraze411.github.io/neo-doge/",
-    rect: [538, 1210, 852, 1420], glow: "#3bff3b",
+    url: "https://daraze411.github.io/neo-doge/",
+    rect: [418, 1034, 478, 1081], glow: "#3bff3b",
     font: "'Orbitron',sans-serif", ts: "11cqw", tc: "#2fe0d6"
   },
-  { /* Easter egg: la manopola in basso a destra avvia l'autodistruzione (scherzo). */
-    egg: true, round: true,
-    rect: [772, 1492, 904, 1626], glow: "#ffd27a"
+  /* Canali senza programma: per ora mostrano "Nessun segnale". Per usarne uno, copia un gioco qui sopra. */
+  { ch: 7, empty: true, rect: [277, 1092, 337, 1139], glow: "#ffe14d" },
+  { ch: 8, empty: true, rect: [348, 1092, 408, 1139], glow: "#b45cff" },
+  { ch: 9, empty: true, rect: [418, 1092, 478, 1139], glow: "#3be6ff" },
+  { ch: 0, empty: true, rect: [348, 1150, 408, 1198], glow: "#ffb21e" },
+  /* Tasti del telecomando */
+  { ctrl: "power", round: true, tip: "Spegni", rect: [278, 912, 324, 958], glow: "#ff3b2a" },
+  { ctrl: "mute", tip: "Suoni on/off", rect: [432, 918, 480, 952], glow: "#cfe7f2" },
+  { /* Easter egg: il tasto rosso in fondo avvia l'autodistruzione (scherzo). */
+    egg: true, round: true, tip: "Non premere",
+    rect: [356, 1217, 400, 1261], glow: "#ff3b2a"
   }
 ];
+const CH = GAMES.filter(x => !x.ctrl);   // tutto tranne accensione e muto
 
 const $ = id => document.getElementById(id);
 
-/* Audio: solo effetti sonori. Il pulsante in alto a destra li attiva e disattiva. */
+/* Audio: solo effetti sonori. Il tasto muto del telecomando li attiva e disattiva. */
 let muted = false;
-$('snd').addEventListener('click', ev => {
-  ev.stopPropagation();
+function toggleMute(g) {
   muted = !muted;
-  $('snd').setAttribute('aria-pressed', String(muted));
-  $('snd').setAttribute('aria-label', muted ? "Attiva i suoni" : "Disattiva i suoni");
+  g._el.setAttribute('aria-pressed', String(muted));
   if (!muted) clack();
-});
+}
 
 /* Bip dell'autodistruzione */
 const AC = window.AudioContext || window.webkitAudioContext;
@@ -314,21 +335,35 @@ GAMES.forEach(g => {
   b.type = 'button';
   b.className = 'hot';
   b.setAttribute('aria-pressed', 'false');
-  b.setAttribute('aria-label', g.egg ? 'Manopola' : g.title.replace(/\n/g, ' ') + ', ' + g.kind);
+  const label = g.ctrl === 'power' ? 'Accensione'
+    : g.ctrl === 'mute' ? 'Muto'
+    : g.egg ? 'Tasto rosso'
+    : g.empty ? 'Canale ' + g.ch
+    : 'Canale ' + g.ch + ', ' + g.title.replace(/\n/g, ' ');
+  b.setAttribute('aria-label', label);
+  b.title = g.tip || (g.empty ? 'Canale ' + g.ch : g.title.replace(/\n/g, ' '));
   const [x1, y1, x2, y2] = g.rect;
   b.style.cssText = `left:${pct(x1, W)};top:${pct(y1, H)};width:${pct(x2 - x1, W)};height:${pct(y2 - y1, H)};--glow:${g.glow};`;
   if (g.round) b.style.borderRadius = '50%';
-  b.addEventListener('click', () => { clack(); select(g); });
+  b.addEventListener('click', () => { clack(); act(g); });
   g._el = b;
   $('stage').appendChild(b);
 });
 
+function act(g) {
+  if (g.ctrl === 'power') { screenOff(); return; }
+  if (g.ctrl === 'mute') { toggleMute(g); return; }
+  if (g.egg) { selfDestruct(g); return; }
+  if (g.empty) { noSignal(g); return; }
+  select(g);
+}
+
 function screenOff() {
   eggCancel();
-  GAMES.forEach(x => x._el.setAttribute('aria-pressed', 'false'));
+  CH.forEach(x => x._el.setAttribute('aria-pressed', 'false'));
   const s = $('screen');
   clearTimeout(burstT);
-  s.classList.remove('on', 'boot', 'burst');
+  s.classList.remove('on', 'boot', 'burst', 'nosignal');
   s.classList.add('idle');
   noiseOn();
 }
@@ -352,7 +387,9 @@ function eggPaint(kind, title, font, ts, tc) {
   $('credit').hidden = true;
   $('go').hidden = true;
   $('url').hidden = true;
-  s.classList.remove('idle', 'boot', 'poweroff', 'blackout');
+  $('bar').hidden = true;
+  $('desc').hidden = true;
+  s.classList.remove('idle', 'boot', 'poweroff', 'blackout', 'nosignal');
   s.classList.add('on');
   void s.offsetWidth;
   s.classList.add('boot');
@@ -361,12 +398,12 @@ function eggPaint(kind, title, font, ts, tc) {
 function selfDestruct(g) {
   if (eggRunning) return;
   eggRunning = true;
-  GAMES.forEach(x => x._el.setAttribute('aria-pressed', String(x === g)));
+  CH.forEach(x => x._el.setAttribute('aria-pressed', String(x === g)));
   const s = $('screen');
   const digits = "'Orbitron',sans-serif";
   s.classList.add('alarm');
   beep(880, .14);
-  eggPaint("Hai appena attivato l'autodistruzione.", "5", digits, "34cqw", "#ff3b2a");
+  eggPaint("Hai appena attivato l'autodistruzione.", "5", digits, "40cqw", "#ff3b2a");
   for (let n = 4; n >= 0; n--) {
     eggAt((5 - n) * 1000, () => {
       $('title').textContent = String(n);
@@ -376,26 +413,33 @@ function selfDestruct(g) {
   eggAt(5600, () => { s.classList.remove('boot'); s.classList.add('poweroff'); });
   eggAt(5950, () => { s.classList.remove('alarm', 'poweroff'); s.classList.add('blackout'); });
   eggAt(7600, () => {
-    eggPaint("", "Ho mentito.", "'Bowlby One',sans-serif", "13cqw", "#ffffff");
+    eggPaint("", "Ho mentito.", "'Bowlby One',sans-serif", "11cqw", "#ffffff");
   });
   eggAt(10200, () => screenOff());
 }
 
 function select(g) {
-  if (g.egg) { selfDestruct(g); return; }
   eggCancel();
-  GAMES.forEach(x => x._el.setAttribute('aria-pressed', String(x === g)));
+  CH.forEach(x => x._el.setAttribute('aria-pressed', String(x === g)));
+  $('bar').hidden = false;
+  $('chan').textContent = 'CANALE ' + g.ch;
+  const air = $('air');
+  air.textContent = g.url ? 'IN ONDA' : 'IN ARRIVO';
+  air.className = 'air' + (g.url ? '' : ' soon');
   $('kind').textContent = g.kind;
   const t = $('title');
   t.textContent = g.title;
   t.style.cssText = `--font:${g.font};--ts:${g.ts};--tc:${g.tc};`;
+  const d = $('desc');
+  d.hidden = false;
+  d.textContent = g.desc || '';
   const c = $('credit');
   c.hidden = !g.credit;
   c.textContent = g.credit || '';
   const go = $('go'), u = $('url');
   if (g.url) {
     go.href = g.url;
-    go.textContent = 'Gioca';
+    go.textContent = 'Guarda ora';
     go.removeAttribute('aria-disabled');
     go.removeAttribute('tabindex');
     u.href = g.url;
@@ -403,17 +447,45 @@ function select(g) {
     u.hidden = false;
   } else {
     go.removeAttribute('href');
-    go.textContent = g.status;
+    go.textContent = 'Prossimamente';
     go.setAttribute('aria-disabled', 'true');
     go.setAttribute('tabindex', '-1');
     u.hidden = true;
   }
   const s = $('screen');
-  s.classList.remove('idle', 'boot');
+  s.classList.remove('idle', 'boot', 'nosignal');
   s.classList.add('on');
   void s.offsetWidth;
   s.classList.add('boot');
   burst();
+}
+
+/* Canale senza programma */
+function noSignal(g) {
+  eggCancel();
+  CH.forEach(x => x._el.setAttribute('aria-pressed', String(x === g)));
+  $('bar').hidden = false;
+  $('chan').textContent = 'CANALE ' + g.ch;
+  const air = $('air');
+  air.textContent = 'NESSUN SEGNALE';
+  air.className = 'air soon';
+  $('kind').textContent = '';
+  const t = $('title');
+  t.textContent = 'Nessun\nsegnale';
+  t.style.cssText = "--font:'VT323',monospace;--ts:17cqw;--tc:#e6e6e6;";
+  const d = $('desc');
+  d.hidden = false;
+  d.textContent = 'Sintonizza un altro canale.';
+  $('credit').hidden = true;
+  $('go').hidden = true;
+  $('url').hidden = true;
+  const s = $('screen');
+  clearTimeout(burstT);
+  s.classList.remove('idle', 'boot');
+  s.classList.add('on', 'nosignal');
+  void s.offsetWidth;
+  s.classList.add('boot');
+  noiseOn();
 }
 
 /* Rumore video: schermo spento all'apertura e breve scarica a ogni pulsante */
