@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Metal+Mania&family=Orbitron:wght@800&family=Pirata+One&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Metal+Mania&family=Orbitron:wght@800&family=Pirata+One&family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{--signal:#ffc83d}
 *{box-sizing:border-box;margin:0}
@@ -176,6 +176,121 @@ body{
 @keyframes roll{from{transform:translateY(-30cqw)}to{transform:translateY(80cqw)}}
 
 
+
+/* Guida rapida */
+.guide-btn{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  position:absolute;top:1.8%;right:3.5%;
+  display:flex;align-items:center;gap:1.2cqw;
+  background:#efe6cc;color:#7a1510;
+  font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:3.5cqw;line-height:1;
+  padding:1.5cqw 2.8cqw;border-radius:1.2cqw;
+  box-shadow:0 .7cqw 0 #a89a73;
+  -webkit-tap-highlight-color:transparent;
+}
+.guide-btn svg{width:4.2cqw;height:4.2cqw}
+.guide-btn:hover{transform:translateY(.3cqw);box-shadow:0 .4cqw 0 #a89a73}
+.guide{
+  border:0;background:transparent;padding:0;margin:0;
+  width:100vw;height:100dvh;max-width:none;max-height:none;
+  overflow:hidden;color:#1c140a;
+}
+.guide::backdrop{background:rgba(3,5,8,.84)}
+.g-wrap{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:12px;
+}
+.g-book{
+  position:relative;
+  width:min(92vw,520px);height:min(76dvh,740px);
+  perspective:1800px;
+}
+.g-close{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  position:absolute;top:-10px;right:-10px;z-index:50;
+  width:38px;height:38px;border-radius:50%;
+  background:#c8261f;color:#fff;font-size:26px;line-height:36px;text-align:center;font-family:system-ui,sans-serif;
+  box-shadow:0 2px 0 #7a1510;
+}
+.page{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/6px 6px,
+    #efe6cc;
+  border-radius:4px 10px 10px 4px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5), inset 14px 0 18px -12px rgba(0,0,0,.35);
+  padding:18px 18px 14px 26px;
+  display:flex;flex-direction:column;gap:6px;
+  overflow:hidden;
+  transform-origin:left center;
+  backface-visibility:hidden;
+  transition:transform .7s cubic-bezier(.5,.1,.2,1);
+}
+.page.inner{
+  background:#efe3c4 url(carta.jpg) center/100% 100% no-repeat;
+  padding:11% 9% 9% 10%;
+}
+.page.inner .sect{background:none;color:#c8261f;margin:0;padding:0;font-size:26px}
+.page.turned{
+  transform:rotateY(-155deg);
+  visibility:hidden;
+  transition:transform .7s cubic-bezier(.5,.1,.2,1), visibility 0s .7s;
+}
+.mast{
+  font-family:'Bowlby One',sans-serif;color:#c8261f;
+  font-size:clamp(40px,12vw,64px);line-height:.95;letter-spacing:.01em;
+  margin-top:8px;
+}
+.mast-sub{font-weight:800;font-size:18px;margin-bottom:10px}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.key{
+  width:34px;height:34px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bowlby One',sans-serif;font-size:18px;color:#1a1208;
+  box-shadow:0 3px 0 rgba(0,0,0,.3);
+}
+.hint{font-size:15px;line-height:1.4;max-width:34ch}
+.sect{
+  font-family:'Bowlby One',sans-serif;color:#fff;background:#c8261f;
+  font-size:22px;line-height:1;padding:8px 12px 6px;margin:0 -18px 0 -26px;padding-left:26px;
+}
+.sect-sub{font-size:14px;font-style:italic;margin:4px 0 6px}
+.progs{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0;overflow:auto}
+.prog{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 6px;border-bottom:1.5px dashed rgba(0,0,0,.3);
+}
+.prog:hover,.prog:focus-visible{background:rgba(200,38,31,.1)}
+.prog:focus-visible{outline:2px solid #c8261f}
+.num{
+  flex:0 0 auto;width:36px;height:36px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bowlby One',sans-serif;font-size:20px;color:#1a1208;
+  box-shadow:0 3px 0 rgba(0,0,0,.3);
+}
+.info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ptitle{line-height:1.05;color:#1a1208}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pkind{font-size:13px;font-style:italic}
+.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff}
+.tag.on{background:#1f7a3f}
+.tag.soon{background:#b9770e}
+.tag.free{background:#6b6b6b}
+.pdesc{font-size:14px;line-height:1.3}
+.pcredit{font-size:12px;opacity:.75}
+.g-nav{
+  display:flex;align-items:center;gap:16px;color:#efe6cc;font-size:14px;
+}
+.g-nav button{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  width:44px;height:36px;border-radius:8px;text-align:center;line-height:34px;
+  background:#efe6cc;color:#7a1510;font-size:26px;font-family:system-ui,sans-serif;
+  box-shadow:0 3px 0 #a89a73;
+}
+.g-nav button:disabled{opacity:.35;cursor:default}
+.g-nav button:focus-visible,.g-close:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -183,7 +298,12 @@ body{
 </head>
 <body>
 <main class="stage" id="stage">
-  <img class="art" src="plancia.jpg" alt="Una vecchia TV con lo schermo spento e un telecomando con i tasti numerati">
+  <img class="art" src="plancia.jpg?v=2" alt="Una vecchia TV con lo schermo spento e un telecomando con i tasti numerati">
+
+  <button class="guide-btn" id="guideBtn" type="button" title="Guida rapida: cosa c'è su ogni canale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>
+    Guida rapida
+  </button>
 
   <section class="screen idle" id="screen" aria-live="polite" aria-label="Schermo">
     <div class="content">
@@ -203,6 +323,19 @@ body{
 
 </main>
 
+<dialog class="guide" id="guide" aria-label="Guida rapida ai canali">
+  <div class="g-wrap" id="gWrap">
+    <div class="g-book" id="book">
+      <button class="g-close" id="gClose" type="button" aria-label="Chiudi la guida" title="Chiudi">×</button>
+    </div>
+    <div class="g-nav">
+      <button id="gPrev" type="button" aria-label="Pagina precedente" title="Pagina precedente">‹</button>
+      <span id="gNum"></span>
+      <button id="gNext" type="button" aria-label="Pagina successiva" title="Pagina successiva">›</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ---------------------------------------------------------------
    COME AGGIUNGERE O CAMBIARE UN GIOCO
@@ -212,56 +345,71 @@ body{
    - "glow": colore dell'alone del pulsante.
 ---------------------------------------------------------------- */
 const W = 756, H = 1344;
+/* Tasti numerici del telecomando: posizione e colore dell'alone */
+const PAD = {
+  1: { rect: [277, 975, 337, 1022], glow: "#2aa8ff" },
+  2: { rect: [348, 975, 408, 1022], glow: "#ff3b2a" },
+  3: { rect: [418, 975, 478, 1022], glow: "#3bff3b" },
+  4: { rect: [277, 1034, 337, 1081], glow: "#ffb21e" },
+  5: { rect: [348, 1034, 408, 1081], glow: "#2aa8ff" },
+  6: { rect: [418, 1034, 478, 1081], glow: "#3bff3b" },
+  7: { rect: [277, 1092, 337, 1139], glow: "#ffe14d" },
+  8: { rect: [348, 1092, 408, 1139], glow: "#b45cff" },
+  9: { rect: [418, 1092, 478, 1139], glow: "#3be6ff" },
+  0: { rect: [348, 1150, 408, 1198], glow: "#ffb21e" }
+};
+/* Ordine dei canali: prima i giochi di Daniele attivi ("onair"),
+   poi i suoi giochi non ancora attivi ("soon"), poi gli omaggi ("tribute").
+   "gs" è la grandezza del titolo nella guida rapida. */
 const GAMES = [
-  { /* Canale 1 */
-    ch: 1, title: "Invasione", kind: "Videogioco",
+  {
+    ch: 1, group: "onair", title: "Invasione", kind: "Videogioco",
     desc: "Un videogioco senza scopo di lucro, fatto in casa da Daniele. Il resto è tutto da scoprire.",
     url: "https://invasione.netlify.app/",
-    rect: [277, 975, 337, 1022], glow: "#2aa8ff",
-    font: "'Press Start 2P',monospace", ts: "8cqw", tc: "#5ee07a"
+    font: "'Press Start 2P',monospace", ts: "8cqw", tc: "#5ee07a", gs: 12
   },
   {
-    ch: 2, title: "DANIHELL", kind: "Gioco di dadi",
+    ch: 2, group: "onair", title: "DANIHELL", kind: "Gioco di dadi",
     desc: "Daniele contro Lucifero, a colpi di dadi. Nato per i 40 anni di Daniele. Sempre in tema scuro.",
     url: "https://daraze411.github.io/danihell/",
-    rect: [348, 975, 408, 1022], glow: "#ff3b2a",
-    font: "'Pirata One',serif", ts: "16cqw", tc: "#ff4b3a"
+    font: "'Pirata One',serif", ts: "16cqw", tc: "#ff4b3a", gs: 28
   },
   {
-    ch: 3, title: "Kill Quentin", kind: "Gioco di carte per 2",
+    ch: 3, group: "onair", title: "Kill Quentin", kind: "Gioco di carte per 2",
     desc: "Mazzo rosso contro mazzo giallo, con i personaggi di Tarantino. La briscola di Tarantino. Più o meno.",
     url: "https://daraze411.github.io/killquentin/",
-    rect: [418, 975, 478, 1022], glow: "#3bff3b",
-    font: "'Anton',sans-serif", ts: "15cqw", tc: "#ffd21f"
+    font: "'Anton',sans-serif", ts: "15cqw", tc: "#ffd21f", gs: 24
   },
   {
-    ch: 4, title: "Santi\nvs\nCorrotti", kind: "Gioco di carte",
+    ch: 4, group: "soon", title: "Santi\nvs\nCorrotti", kind: "Gioco di carte",
     desc: "Santi contro corrotti. Il resto, per ora, è top secret.",
     url: "",
-    rect: [277, 1034, 337, 1081], glow: "#ffb21e",
-    font: "'Bowlby One',sans-serif", ts: "10cqw", tc: "#ffc24a"
+    font: "'Bowlby One',sans-serif", ts: "10cqw", tc: "#ffc24a", gs: 15
   },
   {
-    ch: 5, title: "Metallari\nvs\nResto del mondo", kind: "Gioco di carte, contro la CPU",
+    ch: 5, group: "soon", title: "Fuori Tempo", kind: "Gioco da tavolo cooperativo",
+    desc: "La storia è stata rimescolata: tocca ai giocatori, insieme, rimettere in ordine le epoche.",
+    url: "",
+    font: "'Special Elite',cursive", ts: "13cqw", tc: "#f0d9a8", gs: 20
+  },
+  {
+    ch: 6, group: "tribute", title: "Metallari\nvs\nResto del mondo", kind: "Gioco di carte, contro la CPU",
     desc: "I metallari sfidano il Pop, con il Jazz in arrivo.",
     credit: "Ispirato a Gwent.",
     url: "https://daraze411.github.io/metalgwent/",
-    rect: [348, 1034, 408, 1081], glow: "#2aa8ff",
-    font: "'Metal Mania',cursive", ts: "9cqw", tc: "#dfe4e8"
+    font: "'Metal Mania',cursive", ts: "9cqw", tc: "#dfe4e8", gs: 18
   },
   {
-    ch: 6, title: "Neo-Doge", kind: "Gioco da tavolo in versione web",
+    ch: 7, group: "tribute", title: "Neo-Doge", kind: "Gioco da tavolo in versione web",
     desc: "Genova futuristica: il Neo-Doge è morto e tre fazioni si contendono i quartieri. Contro il computer.",
     credit: "Omaggio a The King is Dead di Peer Sylvester.",
     url: "https://daraze411.github.io/neo-doge/",
-    rect: [418, 1034, 478, 1081], glow: "#3bff3b",
-    font: "'Orbitron',sans-serif", ts: "11cqw", tc: "#2fe0d6"
+    font: "'Orbitron',sans-serif", ts: "11cqw", tc: "#2fe0d6", gs: 16
   },
   /* Canali senza programma: per ora mostrano "Nessun segnale". Per usarne uno, copia un gioco qui sopra. */
-  { ch: 7, empty: true, rect: [277, 1092, 337, 1139], glow: "#ffe14d" },
-  { ch: 8, empty: true, rect: [348, 1092, 408, 1139], glow: "#b45cff" },
-  { ch: 9, empty: true, rect: [418, 1092, 478, 1139], glow: "#3be6ff" },
-  { ch: 0, empty: true, rect: [348, 1150, 408, 1198], glow: "#ffb21e" },
+  { ch: 8, group: "free", empty: true },
+  { ch: 9, group: "free", empty: true },
+  { ch: 0, group: "free", empty: true },
   /* Tasti del telecomando */
   { ctrl: "power", round: true, tip: "Spegni", rect: [278, 912, 324, 958], glow: "#ff3b2a" },
   { ctrl: "mute", tip: "Suoni on/off", rect: [432, 918, 480, 952], glow: "#cfe7f2" },
@@ -270,6 +418,7 @@ const GAMES = [
     rect: [356, 1217, 400, 1261], glow: "#ff3b2a"
   }
 ];
+GAMES.forEach(g => { if (g.ch !== undefined) Object.assign(g, PAD[g.ch]); });
 const CH = GAMES.filter(x => !x.ctrl);   // tutto tranne accensione e muto
 
 const $ = id => document.getElementById(id);
@@ -514,6 +663,98 @@ function burst() {
   burstT = setTimeout(() => { s.classList.remove('burst'); noiseOff(); }, 320);
 }
 noiseOn();
+
+/* Guida rapida: una guida TV di carta da sfogliare */
+const GROUPS = [
+  { key: 'onair', name: 'In onda', sub: 'I giochi di Daniele, da giocare subito' },
+  { key: 'soon', name: 'Prossimamente', sub: 'I giochi di Daniele in arrivo' },
+  { key: 'tribute', name: 'Omaggi', sub: 'Ispirati a giochi e opere di altri autori' },
+  { key: 'free', name: 'Canali liberi', sub: 'In attesa di nuovi programmi' }
+];
+const book = $('book'), guide = $('guide');
+const pages = [];
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function mkPage() { const p = el('section', 'page'); book.appendChild(p); pages.push(p); return p; }
+
+{ // copertina
+  const p = mkPage();
+  p.append(el('p', 'mast', 'Daraze TV'), el('p', 'mast-sub', 'La guida rapida ai canali'));
+  const row = el('div', 'keys');
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].forEach(n => {
+    const k = el('span', 'key', String(n));
+    k.style.background = PAD[n].glow;
+    row.appendChild(k);
+  });
+  p.append(row, el('p', 'hint', 'Sfoglia con le frecce o con un dito. Tocca un programma per sintonizzarti.'));
+}
+GROUPS.forEach(gr => {
+  const p = mkPage();
+  p.classList.add('inner');
+  p.append(el('p', 'sect', gr.name), el('p', 'sect-sub', gr.sub));
+  const wrap = el('div', 'progs');
+  GAMES.filter(g => g.group === gr.key).forEach(g => {
+    const b = el('button', 'prog');
+    b.type = 'button';
+    const num = el('span', 'num', String(g.ch));
+    num.style.background = g.glow;
+    const info = el('span', 'info');
+    const title = el('span', 'ptitle', g.empty ? 'Nessun segnale' : g.title.replace(/\n/g, ' '));
+    if (!g.empty) { title.style.fontFamily = g.font; title.style.fontSize = (g.gs || 18) + 'px'; }
+    else { title.style.fontWeight = '800'; title.style.fontSize = '18px'; }
+    const meta = el('span', 'meta');
+    if (!g.empty) meta.append(el('span', 'pkind', g.kind));
+    meta.append(el('span', 'tag ' + (g.empty ? 'free' : g.url ? 'on' : 'soon'),
+      g.empty ? 'Libero' : g.url ? 'In onda' : 'Prossimamente'));
+    info.append(title, meta, el('span', 'pdesc', g.empty ? 'Canale libero: qui arriverà un nuovo programma.' : g.desc));
+    if (g.credit) info.append(el('span', 'pcredit', g.credit));
+    b.append(num, info);
+    b.title = 'Sintonizza il canale ' + g.ch;
+    b.addEventListener('click', () => { closeGuide(); clack(); act(g); });
+    wrap.appendChild(b);
+  });
+  p.appendChild(wrap);
+});
+
+let gi = 0;
+function showPage() {
+  pages.forEach((pg, i) => {
+    pg.classList.toggle('turned', i < gi);
+    pg.style.zIndex = String(pages.length - i);
+    pg.inert = i !== gi;
+  });
+  $('gNum').textContent = 'Pagina ' + (gi + 1) + ' di ' + pages.length;
+  $('gPrev').disabled = gi === 0;
+  $('gNext').disabled = gi === pages.length - 1;
+}
+function turn(d) {
+  const n = Math.max(0, Math.min(pages.length - 1, gi + d));
+  if (n !== gi) { gi = n; showPage(); }
+}
+function openGuide() { gi = 0; showPage(); guide.showModal(); }
+function closeGuide() { if (guide.open) guide.close(); }
+$('guideBtn').addEventListener('click', () => { clack(); openGuide(); });
+$('gClose').addEventListener('click', closeGuide);
+$('gPrev').addEventListener('click', () => turn(-1));
+$('gNext').addEventListener('click', () => turn(1));
+$('gWrap').addEventListener('click', e => { if (e.target === $('gWrap')) closeGuide(); });
+guide.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') turn(1);
+  if (e.key === 'ArrowLeft') turn(-1);
+});
+let sx = null;
+book.addEventListener('pointerdown', e => { sx = e.clientX; });
+book.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx;
+  sx = null;
+  if (dx < -50) turn(1);
+  else if (dx > 50) turn(-1);
+});
 </script>
 </body>
 </html>
